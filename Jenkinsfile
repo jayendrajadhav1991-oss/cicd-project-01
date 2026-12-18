@@ -30,28 +30,15 @@ pipeline {
                 bat "dotnet publish --no-restore --configuration Release --output=.\\publish"
             }
         }
-      stage('Deployment') {
-    steps {
-        bat '''
-            echo Stopping IIS App Pool...
-            %windir%\\system32\\inetsrv\\appcmd stop apppool /apppool.name:"cicd1"
-
-            timeout /t 5 /nobreak
-
-            echo Deleting old deployment...
-            if exist "C:\\inetpub\\wwwroot\\cicd1" (
-                rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1"
-            )
-
-            echo Creating deployment folder...
-            mkdir "C:\\inetpub\\wwwroot\\cicd1"
-
-            echo Copying new files...
-            xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\cicd1\\"
-
-            echo Starting IIS App Pool...
-            %windir%\\system32\\inetsrv\\appcmd start apppool /apppool.name:"cicd1"
-        '''
+      stage("Deployment") {
+           steps {
+                bat '''
+                         if exist "C:\\inetpub\\wwwroot\\cicd1" rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1" 
+                       mkdir "C:\\inetpub\\wwwroot\\cicd1"
+                    '''
+                bat """
+xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\cicd1\\"
+"""   
            }
         }
 
