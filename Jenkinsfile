@@ -30,16 +30,15 @@ pipeline {
                 bat "dotnet publish --no-restore --configuration Release --output=.\\publish"
             }
         }
-        stage('Deployment') {
-    steps {
-        bat '''
-            if exist "C:\\inetpub\\wwwroot\\cicd1" rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1"
-
-            mkdir "C:\\inetpub\\wwwroot\\cicd1"
-
-            xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\cicd1\\"
-
-            dir "C:\\inetpub\\wwwroot\\cicd1"
+      stage("Deployment") {
+           steps {
+                bat '''
+                         if exist "C:\\inetpub\\wwwroot\\cicd1" rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1" 
+                       mkdir "C:\\inetpub\\wwwroot\\cicd1"
+                    '''
+                bat """
+xcopy /E /Y /I "publish\\*" "C:\\inetpub\\wwwroot\\cicd1\\"
+"""   
            }
         }
 
