@@ -1,0 +1,1 @@
+﻿Scaffold-DbContext "Server=89.106.69.104;Database=coreapidb;User Id=coreapiuser;Password=P0wersh#t#2026;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -Outputdir Models -Table tblstudent_details, tblproducts -force

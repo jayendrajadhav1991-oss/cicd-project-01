@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CoreApisWithGlobalDBForjenkins/CoreApisWithGlobalDBForjenkins.csproj" />
+  <Project Path="UnitTestingForApis/UnitTestingForApis.csproj" Id="636ac699-8394-46be-ba77-e8b634490b58" />
+</Solution>
