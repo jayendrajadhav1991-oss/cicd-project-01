@@ -34,7 +34,7 @@ pipeline {
            steps {
                 bat '''
                         if exist "C:\\inetpub\\wwwroot\\cicd1" rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1" 
-                       mkdir "C:\\inetpub\\wwwroot\\coreapiswithtesting"
+                       mkdir "C:\\inetpub\\wwwroot\\cicd1"
                     '''
                 bat "C:\\inetpub\\wwwroot\\cicd1\\xcopy.exe /E /Y /I publish\\* C:\\inetpub\\wwwroot\\cicd1\\"    
            }
