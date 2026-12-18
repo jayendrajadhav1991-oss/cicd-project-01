@@ -33,7 +33,7 @@ pipeline {
         stage("Deployment") {
            steps {
                 bat '''
-                        if exist "C:\inetpub\wwwroot\cicd1" rmdir /q /s "C:\inetpub\wwwroot\cicd1" 
+                        if exist "C:\\inetpub\\wwwroot\\cicd1" rmdir /q /s "C:\\inetpub\\wwwroot\\cicd1" 
                        mkdir "C:\\inetpub\\wwwroot\\coreapiswithtesting"
                     '''
                 bat "C:\\inetpub\\wwwroot\\cicd1\\xcopy.exe /E /Y /I publish\\* C:\inetpub\wwwroot\cicd1\\"    
